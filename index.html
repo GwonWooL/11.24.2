@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link rel="stylesheet" href="./style.css" />
+    <script defer type="module" src="./script.js"></script>
+    <style>
+        .list {
+            width: 250px;;
+        }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Mandoo Shop</h1>
+      <ul>
+        <li>
+            <h2>만두 포토카드</h2>
+            <img class="list" src="photoCard.png">
+            <h3>10,000</h3>
+            <button class="addBtn">add cart</button>
+        </li>
+        <li>
+            <h2>만두 손거울</h2>
+            <img class="list" src="handMirror.png">
+            <h3>5,000</h3>
+            <button class="addBtn">add cart</button>
+        </li>
+        <li>
+            <h2>만두 티셔츠</h2>
+            <img class="list" src="tshirt.png">
+            <h3>15,000</h3>
+            <button class="addBtn">add cart</button>
+        </li>
+      </ul>
+
+      <div>
+        <a href="./cart.html">Cart</a>
+        <button class="clearCart">remove all cart</button>
+        <button>Order</button>
+      </div>
+
+      <div class="modal">
+        <div class="modalInner">
+            <button class="enToday">오늘 그만 보기</button>
+        </div>
+      </div>
+      <script>
+        const modal = document.querySelector(".modal");
+        const enToday = document.querySelector(".enToday");
+
+        if(!sessionStorage.getItem("modal")) {
+            modal.style.display = "flex";
+        }
+        enToday.addEventListener("click", () => {
+            sessionStorage.setItem("modal", "true");
+            modal.style.display = "none";
+        });
+
+        const clear = document.querySelector(".clearCart")
+        clear.addEventListener("click", () => {
+          localStorage.clear()
+        })
+
+
+      </script>
+    </main>
+  </body>
+</html>
